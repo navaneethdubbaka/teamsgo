@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications - Teamlancing{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Notifications</h1>
+        {% if notifications %}
+        <form method="POST" action="{{ url_for('mark_notifications_read') }}" class="inline">
+            <input type="hidden" name="notification_ids" value="{{ notifications|map(attribute='id')|join(',') }}">
+            <button type="submit"
+                class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                Mark All as Read
+            </button>
+        </form>
+        {% endif %}
+    </div>
+
+    {% if notifications %}
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+        <ul class="divide-y divide-gray-200">
+            {% for notification in notifications %}
+            <li class="p-4 hover:bg-gray-50">
+                <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-sm font-medium text-gray-900">{{ notification.title }}</h3>
+                        <p class="mt-2 text-sm text-gray-600">{{ notification.content }}</p>
+                        <p class="mt-2 text-xs text-gray-500">{{ notification.created_at.strftime('%B %d, %Y %H:%M') }}</p>
+                    </div>
+                    <div class="ml-4">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                            {% if notification.type == 'message' %}bg-blue-100 text-blue-800
+                            {% elif notification.type == 'proposal' %}bg-green-100 text-green-800
+                            {% elif notification.type == 'proposal_accepted' %}bg-purple-100 text-purple-800
+                            {% else %}bg-gray-100 text-gray-800{% endif %}">
+                            {{ notification.type|replace('_', ' ')|title }}
+                        </span>
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% else %}
+    <div class="text-center py-12">
+        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+        </svg>
+        <h3 class="mt-2 text-sm font-medium text-gray-900">No notifications</h3>
+        <p class="mt-1 text-sm text-gray-500">You're all caught up!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %} 

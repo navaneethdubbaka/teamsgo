@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Conversation with {{ other_user.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <h2 class="text-xl font-semibold text-gray-900 mb-4">Chat with {{ other_user.name }}</h2>
+    <div class="bg-white shadow rounded-lg p-4 h-[500px] overflow-y-scroll space-y-4" id="chat-box">
+        {% for msg in messages %}
+            <div class="flex {% if msg.sender_id == current_user.id %}justify-end{% else %}justify-start{% endif %}">
+                <div class="px-4 py-2 rounded-lg text-sm max-w-xs 
+                    {% if msg.sender_id == current_user.id %}
+                        bg-primary text-white
+                    {% else %}
+                        bg-gray-100 text-gray-800
+                    {% endif %}">
+                    {{ msg.content }}
+                    <div class="text-xs mt-1 text-right opacity-60">{{ msg.created_at.strftime('%b %d %H:%M') }}</div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <form action="{{ url_for('send_message') }}" method="POST" class="mt-4 flex gap-2">
+        <input type="hidden" name="recipient_id" value="{{ other_user.id }}">
+        <input type="text" name="content" required placeholder="Type your message..."
+            class="flex-grow px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-primary">
+        <button type="submit"
+            class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-dark">Send</button>
+    </form>
+</div>
+{% endblock %}

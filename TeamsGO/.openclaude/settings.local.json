@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//e/teams-go-temp/**)",
+      "Bash(cp -r package.json package-lock.json postcss.config.mjs src tsconfig.json public .gitignore E:/TeamsGO/)",
+      "Bash(npm install:*)",
+      "Bash(npx shadcn@latest init -d --force)",
+      "Bash(npx shadcn@latest add card badge avatar separator sheet dialog dropdown-menu input label tabs tooltip accordion)",
+      "Bash(npm run:*)",
+      "Bash(node -e \"const lucide = require\\(''lucide-react''\\); console.log\\(Object.keys\\(lucide\\).filter\\(k => k.toLowerCase\\(\\).includes\\(''twitter''\\) || k.toLowerCase\\(\\).includes\\(''github''\\) || k.toLowerCase\\(\\).includes\\(''linkedin''\\)\\).join\\(''\\\\n''\\)\\)\")",
+      "Bash(node -e \"const m = require\\(''lucide-react''\\); const keys = Object.keys\\(m\\); console.log\\(keys.filter\\(k => k.includes\\(''Globe''\\) || k.includes\\(''Link''\\) || k.includes\\(''Mail''\\) || k.includes\\(''Arrow''\\) || k.includes\\(''External''\\)\\).slice\\(0,20\\).join\\(''\\\\n''\\)\\)\")",
+      "Bash(node -e \"const m = require\\(''lucide-react''\\); const keys = Object.keys\\(m\\); console.log\\(keys.filter\\(k => k.includes\\(''Globe''\\) || k.includes\\(''Mail''\\) || k.includes\\(''Send''\\) || k.includes\\(''Message''\\)\\).join\\(''\\\\n''\\)\\)\")"
+    ]
+  }
+}

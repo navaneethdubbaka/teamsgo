@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - Teamlancing{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-6">
+          {% for category, message in messages %}
+            <div class="p-4 rounded-md text-sm
+                        {% if category == 'success' %}bg-green-100 text-green-800
+                        {% elif category == 'danger' %}bg-red-100 text-red-800
+                        {% elif category == 'warning' %}bg-yellow-100 text-yellow-800
+                        {% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="space-y-6 sm:px-6 lg:px-0 lg:col-span-9">
+        <!-- Profile Settings -->
+        <form action="{{ url_for('settings') }}" method="POST">
+            <input type="hidden" name="form_type" value="profile">
+            <div class="shadow sm:rounded-md sm:overflow-hidden">
+                <div class="bg-white py-6 px-4 space-y-6 sm:p-6">
+                    <div>
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Profile</h3>
+                        <p class="mt-1 text-sm text-gray-500">
+                            Update your personal information and profile settings.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-6 gap-6">
+                        <div class="col-span-6 sm:col-span-3">
+                            <label for="name" class="block text-sm font-medium text-gray-700">Full name</label>
+                            <input type="text" name="name" id="name" value="{{ current_user.name }}"
+                                class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm" autocomplete="name">
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
+                            <input type="email" name="email" id="email" value="{{ current_user.email }}"
+                                class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm" autocomplete="email">
+                        </div>
+
+                        <div class="col-span-6">
+                            <label for="bio" class="block text-sm font-medium text-gray-700">Bio</label>
+                            <textarea id="bio" name="bio" rows="3"
+                                class="shadow-sm focus:ring-primary focus:border-primary mt-1 block w-full sm:text-sm border border-gray-300 rounded-md"
+                                placeholder="Write a few sentences about yourself">{{ current_user.bio }}</textarea>
+                            <p class="mt-2 text-sm text-gray-500">Brief description for your profile.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
+                    <button type="submit"
+                        class="bg-primary border border-transparent rounded-md shadow-sm py-2 px-4 inline-flex justify-center text-sm font-medium text-white hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Password Settings -->
+        <form action="{{ url_for('settings') }}" method="POST">
+            <input type="hidden" name="form_type" value="password">
+            <div class="shadow sm:rounded-md sm:overflow-hidden">
+                <div class="bg-white py-6 px-4 space-y-6 sm:p-6">
+                    <div>
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Change Password</h3>
+                        <p class="mt-1 text-sm text-gray-500">Update your password to keep your account secure.</p>
+                    </div>
+
+                    <div class="grid grid-cols-6 gap-6">
+                        <div class="col-span-6 sm:col-span-4">
+                            <label for="current_password" class="block text-sm font-medium text-gray-700">Current password</label>
+                            <input type="password" name="current_password" id="current_password"
+                                class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm">
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-4">
+                            <label for="new_password" class="block text-sm font-medium text-gray-700">New password</label>
+                            <input type="password" name="new_password" id="new_password"
+                                class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm">
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-4">
+                            <label for="confirm_password" class="block text-sm font-medium text-gray-700">Confirm new password</label>
+                            <input type="password" name="confirm_password" id="confirm_password"
+                                class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm">
+                        </div>
+                    </div>
+                </div>
+                <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
+                    <button type="submit"
+                        class="bg-primary border border-transparent rounded-md shadow-sm py-2 px-4 inline-flex justify-center text-sm font-medium text-white hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                        Update Password
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Notification Settings -->
+        <form action="{{ url_for('settings') }}" method="POST">
+            <input type="hidden" name="form_type" value="notifications">
+            <div class="shadow sm:rounded-md sm:overflow-hidden">
+                <div class="bg-white py-6 px-4 space-y-6 sm:p-6">
+                    <div>
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Notifications</h3>
+                        <p class="mt-1 text-sm text-gray-500">
+                            Manage your notification preferences.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="flex items-center h-5">
+                                <input id="email_notifications" name="email_notifications" type="checkbox"
+                                    class="focus:ring-primary h-4 w-4 text-primary border-gray-300 rounded"
+                                    {% if current_user.email_notifications %}checked{% endif %}>
+                            </div>
+                            <div class="ml-3 text-sm">
+                                <label for="email_notifications" class="font-medium text-gray-700">Email notifications</label>
+                                <p class="text-gray-500">Receive email notifications about new messages and project updates.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="flex items-center h-5">
+                                <input id="marketing_emails" name="marketing_emails" type="checkbox"
+                                    class="focus:ring-primary h-4 w-4 text-primary border-gray-300 rounded"
+                                    {% if current_user.marketing_emails %}checked{% endif %}>
+                            </div>
+                            <div class="ml-3 text-sm">
+                                <label for="marketing_emails" class="font-medium text-gray-700">Marketing emails</label>
+                                <p class="text-gray-500">Receive updates about new features and promotions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
+                    <button type="submit"
+                        class="bg-primary border border-transparent rounded-md shadow-sm py-2 px-4 inline-flex justify-center text-sm font-medium text-white hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                        Save Preferences
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

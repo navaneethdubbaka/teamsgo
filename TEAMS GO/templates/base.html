@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Teamlancing{% endblock %}</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#3B82F6',
+                            50: '#EBF2FF',
+                            100: '#DBEAFE',
+                            200: '#BFDBFE',
+                            300: '#93C5FD',
+                            400: '#60A5FA',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                            800: '#1E40AF',
+                            900: '#1E3A8A',
+                            950: '#172554'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        .bg-primary { background-color: #3B82F6 !important; }
+        .hover\:bg-primary-dark:hover { background-color: #2563EB !important; }
+        .text-primary { color: #3B82F6 !important; }
+        .hover\:text-primary-dark:hover { color: #2563EB !important; }
+        .focus\:ring-primary:focus { --tw-ring-color: #3B82F6 !important; }
+        .focus\:border-primary:focus { border-color: #3B82F6 !important; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-[#172240] text-gray-800">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-[#172554] shadow-md px-4 py-3 flex justify-between items-center">
+        <div class="text-2xl text-white font-bold">
+            <a href="{{ url_for('home') }}">Teamlancing</a>
+        </div>
+
+        <div class="hidden md:flex space-x-6 items-center">
+            <a href="{{ url_for('dashboard') }}" class="text-gray-200 hover:text-[#60A5FA] hover:scale-110 hover:text-lg transition-all duration-300">Dashboard</a>
+            <a href="{{ url_for('projects') }}" class="text-gray-200 hover:text-[#60A5FA] hover:scale-110 hover:text-lg transition-all duration-300">Projects</a>
+            <a href="{{ url_for('teams') }}" class="text-gray-200 hover:text-[#60A5FA] hover:scale-110 hover:text-lg transition-all duration-300">Teams</a>
+            <a href="{{ url_for('messages') }}" class="text-gray-200 hover:text-[#60A5FA] hover:scale-110 hover:text-lg transition-all duration-300">Messages</a>
+            <a href="{{ url_for('settings') }}" class="text-gray-200 hover:text-[#60A5FA] hover:scale-110 hover:text-lg transition-all duration-300">Settings</a>
+            <a href="{{ url_for('logout') }}" class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg text-sm font-semibold shadow transition">
+                Logout
+            </a>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <div class="md:hidden">
+            <button id="menu-toggle" class="text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+         class="fixed top-0 left-0 w-64 h-full bg-[#172554] transform -translate-x-full transition-transform duration-300 z-50 flex flex-col justify-between">
+        <div class="p-4">
+            <h2 class="text-white text-2xl font-bold mb-6">Teamlancing</h2>
+            <nav class="flex flex-col space-y-4">
+                <a href="{{ url_for('dashboard') }}" class="text-gray-200 hover:text-[#60A5FA] hover:scale-110 transition-all duration-300">Dashboard</a>
+                <a href="{{ url_for('projects') }}" class="text-gray-200 hover:text-[#60A5FA] hover:scale-110 transition-all duration-300">Projects</a>
+                <a href="{{ url_for('teams') }}" class="text-gray-200 hover:text-[#60A5FA] hover:scale-110 transition-all duration-300">Teams</a>
+                <a href="{{ url_for('messages') }}" class="text-gray-200 hover:text-[#60A5FA] hover:scale-110 transition-all duration-300">Messages</a>
+                <a href="{{ url_for('settings') }}" class="text-gray-200 hover:text-[#60A5FA] hover:scale-110 transition-all duration-300">Settings</a>
+            </nav>
+        </div>
+        <div class="p-4">
+            <a href="{{ url_for('logout') }}" class="w-full block bg-primary hover:bg-primary-dark text-white text-center py-2 rounded-lg font-semibold shadow transition">
+                Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40"></div>
+
+    <script>
+        const menuToggle = document.getElementById("menu-toggle");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const overlay = document.getElementById("overlay");
+
+        menuToggle.addEventListener("click", () => {
+            mobileMenu.classList.toggle("-translate-x-full");
+            overlay.classList.toggle("hidden");
+        });
+
+        overlay.addEventListener("click", () => {
+            mobileMenu.classList.add("-translate-x-full");
+            overlay.classList.add("hidden");
+        });
+    </script>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+                {% for message in messages %}
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-4 rounded-lg shadow">
+                        <div class="flex">
+                            <svg class="h-5 w-5 text-yellow-400 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd"
+                                      d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                                      clip-rule="evenodd"/>
+                            </svg>
+                            <p class="ml-3 text-sm text-yellow-700">{{ message }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content Wrapper (like dashboard) -->
+    <main class="min-h-screen py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <p class="text-center text-gray-500">&copy; {{ now.year }} Teamlancing. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Teamlancing{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-[#172240] py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Hero Section -->
+    <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-xl p-8 mb-16 transition-all duration-300 hover:shadow-xl">
+      <div class="flex flex-col lg:flex-row items-center justify-between">
+        <div class="lg:w-1/2">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+            Find the perfect team <span class="text-blue-800">for your project</span>
+          </h1>
+          <p class="text-lg text-gray-600 mb-8">
+            Connect with talented freelancers and build your dream team. Post a project or join existing teams to collaborate on exciting opportunities.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}" class="px-8 py-3 text-lg font-semibold rounded-lg text-white bg-blue-800 hover:bg-blue-900 transition shadow">
+              Go to Dashboard
+            </a>
+            {% else %}
+            <a href="{{ url_for('register') }}" class="px-8 py-3 text-lg font-semibold rounded-lg text-white bg-blue-800 hover:bg-blue-900 transition shadow">
+              Get Started
+            </a>
+            <a href="{{ url_for('login') }}" class="px-8 py-3 text-lg font-semibold rounded-lg bg-white text-blue-800 border border-blue-800 hover:bg-gray-50 transition shadow">
+              Sign In
+            </a>
+            {% endif %}
+          </div>
+        </div>
+
+<div class="lg:w-1/2 mt-12 lg:mt-0">
+  <div class="h-96 w-full bg-white/90 backdrop-blur-sm rounded-xl shadow-lg overflow-hidden">
+    <img src="../static/img/image.png" alt="Teamwork Illustration" class="object-cover w-full h-full transition-transform duration-300 hover:scale-105">
+  </div>
+</div>
+
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <!-- Feature 1 -->
+      <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-xl p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+        <div class="flex items-center space-x-4">
+          <div class="bg-blue-100 p-3 rounded-lg">
+            <svg class="h-8 w-8 text-blue-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-gray-900">Project Management</h3>
+            <p class="mt-2 text-gray-600">
+              Post and manage projects with ease. Track progress and collaborate with team members in real-time.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-xl p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+        <div class="flex items-center space-x-4">
+          <div class="bg-blue-100 p-3 rounded-lg">
+            <svg class="h-8 w-8 text-blue-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-gray-900">Team Building</h3>
+            <p class="mt-2 text-gray-600">
+              Find and connect with talented freelancers. Build teams based on skills and experience.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-xl p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+        <div class="flex items-center space-x-4">
+          <div class="bg-blue-100 p-3 rounded-lg">
+            <svg class="h-8 w-8 text-blue-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-gray-900">Scheduling</h3>
+            <p class="mt-2 text-gray-600">
+              Coordinate with team members across different time zones. Set milestones and deadlines.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-xl p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+        <div class="flex items-center space-x-4">
+          <div class="bg-blue-100 p-3 rounded-lg">
+            <svg class="h-8 w-8 text-blue-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-gray-900">Communication</h3>
+            <p class="mt-2 text-gray-600">
+              Stay connected with integrated messaging. Share files and updates seamlessly.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
